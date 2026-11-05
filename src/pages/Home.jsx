@@ -6,6 +6,7 @@ import WhatsAppButton from '../components/WhatsAppButton'
 import { api } from '../lib/api'
 import { demoCourses } from '../lib/demoCourses'
 import { DEBUG, debugDefaults } from '../lib/debugDefaults'
+import { allServices, serviceUrl } from '../lib/servicesCatalog'
 import {
   buildContactMessage,
   getContactFormValidationError,
@@ -169,24 +170,21 @@ export default function Home() {
           <div className="home-section-heading fade-in">
             <div>
               <p className="section-header__tag">Lo que hacemos</p>
-              <h2>Servicios destacados</h2>
+              <h2>Nuestros servicios</h2>
             </div>
-            <p>Soluciones concretas para la gestión de organizaciones de salud, con mirada técnica y atención cercana.</p>
+            <p>Soluciones para obras sociales, prepagas, ART e instituciones médicas, con una mirada clínica y de gestión.</p>
           </div>
           <div className="home-featured-services__grid">
-            {[
-              { to: '/servicios/auditoria-de-liquidacion', icon: 'fa-file-medical', title: 'Auditoría de liquidación', desc: 'Revisión de prestaciones y procesos de facturación para dar claridad a cada etapa de la gestión.' },
-              { to: '/surge', icon: 'fa-file-invoice-dollar', title: 'Presentaciones SURGE', desc: 'Gestión y seguimiento de expedientes de recupero de costos ante la Superintendencia de Servicios de Salud.' },
-              { to: '/servicios/internacion-domiciliaria', icon: 'fa-house-medical', title: 'Internación domiciliaria', desc: 'Coordinación de atención en domicilio con seguimiento profesional y foco en la continuidad del cuidado.' },
-            ].map(s => (
-              <Link key={s.title} to={s.to} className="home-service-card fade-in">
+            {allServices.map(service => (
+              <Link key={service.slug} to={serviceUrl(service)} className="home-service-card fade-in">
                 <div className="home-service-card__top">
                   <span className="home-service-card__icon">
-                    <i className={`fas ${s.icon}`} aria-hidden="true" />
+                    <i className={`fas ${service.icon}`} aria-hidden="true" />
                   </span>
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
+                <span className="home-service-card__group">{service.group}</span>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
                 <span className="home-service-card__link">
                   Conocer servicio <i className="fas fa-arrow-right" aria-hidden="true" />
                 </span>
@@ -201,7 +199,7 @@ export default function Home() {
         <div className="container home-method__inner">
           <div className="home-method__intro fade-in">
             <p className="section-header__tag">Nuestra forma de trabajar</p>
-            <h2 id="home-method-title">Del desafío a una respuesta concreta.</h2>
+            <h2 id="home-method-title">Cómo trabajamos junto a tu equipo</h2>
             <p>Cada organización tiene su propia realidad. Escuchamos, analizamos y acompañamos con soluciones adaptadas a sus procesos y objetivos.</p>
             <Link to="/nosotros" className="home-method__link">
               Conocé a Kadima <i className="fas fa-arrow-right" aria-hidden="true" />
@@ -209,9 +207,10 @@ export default function Home() {
           </div>
           <div className="home-method__steps">
             {[
-              { icon: 'fa-magnifying-glass-chart', title: 'Analizamos', text: 'Entendemos el contexto, los circuitos y las necesidades de cada institución.' },
-              { icon: 'fa-diagram-project', title: 'Diseñamos', text: 'Definimos una propuesta de trabajo clara, enfocada en los puntos de mayor impacto.' },
-              { icon: 'fa-handshake-angle', title: 'Acompañamos', text: 'Trabajamos junto al equipo para llevar las soluciones a la práctica.' },
+              { icon: 'fa-magnifying-glass-chart', title: 'Diagnóstico inicial', text: 'Conocemos los circuitos, necesidades y objetivos de la institución.' },
+              { icon: 'fa-diagram-project', title: 'Implementación', text: 'Organizamos el trabajo con el equipo y ponemos en marcha la solución acordada.' },
+              { icon: 'fa-chart-line', title: 'Reporte y optimización', text: 'Compartimos resultados y oportunidades de mejora para ajustar los procesos.' },
+              { icon: 'fa-arrows-rotate', title: 'Mejora continua', text: 'Seguimos la evolución del servicio y adaptamos el trabajo a nuevas necesidades.' },
             ].map(step => (
               <div className="home-method__step fade-in" key={step.title}>
                 <span><i className={`fas ${step.icon}`} aria-hidden="true" /></span>

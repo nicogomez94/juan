@@ -7,6 +7,8 @@ const LABELS = {
   whatsapp: 'WhatsApp (número completo, ej: 5491155667788)',
   instagram: 'Instagram (usuario, sin @)',
   facebook: 'Facebook (usuario o slug)',
+  linkedin: 'LinkedIn (enlace completo o nombre de empresa)',
+  telefono: 'Teléfono de contacto',
   direccion: 'Dirección',
   horario: 'Horario de atención',
 }
@@ -34,9 +36,9 @@ export default function AdminContacto() {
   async function save(e) {
     e.preventDefault()
     setSaving(true)
-    const body = Object.entries(form).map(([key, value]) => {
+    const body = Object.keys(LABELS).map(key => {
       const item = items.find(i => i.key === key)
-      return { key, value, label: item?.label || LABELS[key] || key }
+      return { key, value: form[key] || '', label: item?.label || LABELS[key] }
     })
     try {
       await api.put('/api/contact-info', body)

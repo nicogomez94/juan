@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { serviceGroups, serviceUrl } from '../lib/servicesCatalog'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -82,15 +83,22 @@ export default function Navbar() {
                 Servicios
                 <i className="fas fa-chevron-down" aria-hidden="true" />
               </button>
-              <ul id="services-navigation" className="navbar__dropdown">
-                <li><Link to="/capacitaciones">Capacitaciones</Link></li>
-                <li><Link to="/equipos">Equipos Médicos</Link></li>
-                <li><Link to="/surge">Presentaciones SURGE</Link></li>
-                <li><Link to="/servicios/auditoria-de-liquidacion">Auditoría de Liquidación</Link></li>
-                <li><Link to="/servicios/internacion-domiciliaria">Internación Domiciliaria</Link></li>
-                <li><Link to="/servicios/control-de-pacientes-diabeticos">Control de Pacientes Diabéticos</Link></li>
-                <li><Link to="/servicios/asesoramiento-pre-judiciales">Asesoramiento Pre-Judiciales</Link></li>
-              </ul>
+              <div id="services-navigation" className="navbar__dropdown navbar__dropdown--catalog">
+                {serviceGroups.map(group => (
+                  <div className="navbar__dropdown-group" key={group.id}>
+                    <strong>{group.title}</strong>
+                    {group.services.map(service => (
+                      <Link key={service.slug} to={serviceUrl(service)}>{service.title}</Link>
+                    ))}
+                  </div>
+                ))}
+                <div className="navbar__dropdown-group navbar__dropdown-group--more">
+                  <strong>También en Kadima</strong>
+                  <Link to="/equipos">Equipos médicos</Link>
+                  <Link to="/surge">Presentaciones SURGE</Link>
+                  <Link to="/capacitaciones">Capacitaciones</Link>
+                </div>
+              </div>
             </li>
             <li><Link to="/cursos" className={isActive('/cursos')}>Cursos</Link></li>
             <li ref={portalsRef} className={`navbar__services${portalsOpen ? ' open' : ''}`}>
@@ -112,6 +120,7 @@ export default function Navbar() {
               </ul>
             </li>
             <li><Link to="/blog" className={isActive('/blog')}>Blog</Link></li>
+            <li><Link to="/trabaja-con-nosotros" className={isActive('/trabaja-con-nosotros')}>Trabajá con nosotros</Link></li>
             <li><Link to="/contacto" className={isActive('/contacto')}>Contacto</Link></li>
             <li className="navbar__cta-mobile-item">
               <Link to="/contacto" className="btn btn--primary">Consultar</Link>

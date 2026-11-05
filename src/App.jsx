@@ -15,6 +15,8 @@ import AuditoriaLiquidacion from './pages/AuditoriaLiquidacion'
 import InternacionDomiciliaria from './pages/InternacionDomiciliaria'
 import ControlDiabetes from './pages/ControlDiabetes'
 import AsesoramientoPrejudicial from './pages/AsesoramientoPrejudicial'
+import ServicioCatalogo from './pages/ServicioCatalogo'
+import TrabajaConNosotros from './pages/TrabajaConNosotros'
 import AdminLogin from './admin/AdminLogin'
 import AdminLayout from './admin/AdminLayout'
 import AdminDashboard from './admin/AdminDashboard'
@@ -47,6 +49,8 @@ export default function App() {
         <Route path="/servicios/internacion-domiciliaria" element={<InternacionDomiciliaria />} />
         <Route path="/servicios/control-de-pacientes-diabeticos" element={<ControlDiabetes />} />
         <Route path="/servicios/asesoramiento-pre-judiciales" element={<AsesoramientoPrejudicial />} />
+        <Route path="/servicios/:slug" element={<ServicioCatalogo />} />
+        <Route path="/trabaja-con-nosotros" element={<TrabajaConNosotros />} />
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />

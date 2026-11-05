@@ -8,6 +8,9 @@ export default function Footer() {
     whatsapp: '5491100000000',
     instagram: 'KadimaSalud',
     facebook: 'KadimaSalud',
+    linkedin: '',
+    direccion: '',
+    telefono: '',
   })
 
   useEffect(() => {
@@ -24,41 +27,30 @@ export default function Footer() {
             <i className="fas fa-shield-heart" />
             <span>Kadima <strong>Salud</strong></span>
           </Link>
-          <p>Consultora especializada en administración de salud. Soluciones estratégicas para el sector.</p>
+          <p>Sobre nosotros: acompañamos a organizaciones de salud con asesoramiento, gestión y formación especializados.</p>
           <div className="footer__social">
-            <a href={`https://instagram.com/${contact.instagram}`} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="fab fa-instagram" /></a>
             <a href={`https://facebook.com/${contact.facebook}`} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="fab fa-facebook" /></a>
+            {contact.linkedin && <a href={contact.linkedin.startsWith('http') ? contact.linkedin : `https://linkedin.com/company/${contact.linkedin}`} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="fab fa-linkedin-in" /></a>}
             <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i className="fab fa-whatsapp" /></a>
             <a href={`mailto:${contact.email}`} aria-label="Email"><i className="fas fa-envelope" /></a>
           </div>
         </div>
         <div className="footer__links">
           <div className="footer__col">
-            <h4>Servicios</h4>
+            <h4>Explorá Kadima</h4>
             <ul>
-              <li><Link to="/capacitaciones">Capacitaciones</Link></li>
+              <li><Link to="/nosotros">Nosotros</Link></li>
               <li><Link to="/cursos">Cursos</Link></li>
-              <li><Link to="/surge">Presentaciones SURGE</Link></li>
-              <li><Link to="/equipos">Equipos Médicos</Link></li>
-              <li><Link to="/servicios/auditoria-de-liquidacion">Auditoría de Liquidación</Link></li>
-              <li><Link to="/servicios/internacion-domiciliaria">Internación Domiciliaria</Link></li>
-              <li><Link to="/servicios/control-de-pacientes-diabeticos">Control de Pacientes Diabéticos</Link></li>
-              <li><Link to="/servicios/asesoramiento-pre-judiciales">Asesoramiento Pre-Judicial</Link></li>
-            </ul>
-          </div>
-          <div className="footer__col">
-            <h4>Portales</h4>
-            <ul>
-              <li><Link to="/portal-estudiantes">Estudiantes</Link></li>
-              <li><Link to="/portal-clientes">Portal de clientes</Link></li>
+              <li><Link to="/trabaja-con-nosotros">Trabajá con nosotros</Link></li>
+              <li><Link to="/contacto">Contacto</Link></li>
             </ul>
           </div>
           <div className="footer__col">
             <h4>Contacto</h4>
             <ul>
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              <li><a href={`https://instagram.com/${contact.instagram}`} target="_blank" rel="noopener noreferrer">@{contact.instagram}</a></li>
-              <li><Link to="/contacto">Formulario de contacto</Link></li>
+              {contact.telefono && <li><a href={`tel:${contact.telefono.replace(/[^+\d]/g, '')}`}>{contact.telefono}</a></li>}
+              {contact.direccion && contact.direccion !== 'Buenos Aires, Argentina' && <li>{contact.direccion}</li>}
             </ul>
           </div>
         </div>

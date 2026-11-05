@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import WhatsAppButton from '../components/WhatsAppButton'
@@ -27,6 +28,8 @@ function useFadeIn() {
 
 export default function Contacto() {
   const ref = useFadeIn()
+  const [searchParams] = useSearchParams()
+  const serviceName = searchParams.get('servicio')
   const [contact, setContact] = useState({
     email: 'contacto@kadimasalud.com.ar',
     whatsapp: '5491100000000',
@@ -37,7 +40,7 @@ export default function Contacto() {
   })
 
   const d = DEBUG ? debugDefaults.contactForm : {}
-  const [form, setForm] = useState({ nombre: d.nombre||'', apellido: d.apellido||'', email: d.email||'', celular: d.celular||'', consulta: d.consulta||'' })
+  const [form, setForm] = useState({ nombre: d.nombre||'', apellido: d.apellido||'', email: d.email||'', celular: d.celular||'', consulta: serviceName ? `Me interesa consultar por ${serviceName}.` : d.consulta||'' })
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
