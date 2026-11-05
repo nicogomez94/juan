@@ -1,13 +1,26 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import WhatsAppButton from '../components/WhatsAppButton'
 import { allServices, serviceUrl } from '../lib/servicesCatalog'
+import { api } from '../lib/api'
 
 export default function ServicioCatalogo() {
   const { slug } = useParams()
   const service = allServices.find(item => item.slug === slug)
+  const [existingContent, setExistingContent] = useState(null)
   const related = service ? allServices.filter(item => item.groupId === service.groupId && item.slug !== slug).slice(0, 3) : []
+
+  useEffect(() => {
+    setExistingContent(null)
+    if (!service?.legacyEquipoId) return
+    let active = true
+    api.get(`/api/equipos/${service.legacyEquipoId}`)
+      .then(item => { if (active) setExistingContent(item) })
+      .catch(() => {})
+    return () => { active = false }
+  }, [service?.legacyEquipoId])
 
   return (
     <div>
@@ -30,8 +43,14 @@ export default function ServicioCatalogo() {
               <div>
                 <p className="section-header__tag">Cómo te acompañamos</p>
                 <h2>Una solución adaptada a tu institución</h2>
-                <p>{service.summary} Partimos de un diagnóstico de los circuitos actuales y trabajamos junto al equipo de cada organización para definir el alcance, los responsables y el seguimiento del servicio.</p>
-                <p>La propuesta se ajusta a las características de la institución y a sus objetivos de gestión. Contactanos para conocer el alcance específico y coordinar una conversación con Kadima.</p>
+                {existingContent?.contenido ? (
+                  <article className="equipo-detail__content" dangerouslySetInnerHTML={{ __html: existingContent.contenido }} />
+                ) : (
+                  <>
+                    <p>{service.summary} Partimos de un diagnóstico de los circuitos actuales y trabajamos junto al equipo de cada organización para definir el alcance, los responsables y el seguimiento del servicio.</p>
+                    <p>La propuesta se ajusta a las características de la institución y a sus objetivos de gestión. Contactanos para conocer el alcance específico y coordinar una conversación con Kadima.</p>
+                  </>
+                )}
               </div>
               <aside className="service-catalog-body__aside">
                 <i className={`fas ${service.icon}`} aria-hidden="true" />

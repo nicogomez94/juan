@@ -14,8 +14,8 @@ export const serviceGroups = [
       { slug: 'gestion-de-convenios', title: 'Gestión de convenios y asesoramiento técnico', icon: 'fa-file-signature', summary: 'Análisis de acuerdos y apoyo técnico para mejorar los procesos con prestadores.' },
       { slug: 'formacion-de-equipos', title: 'Formación y capacitación de equipos', icon: 'fa-people-group', summary: 'Capacitaciones adaptadas a los circuitos y objetivos de cada organización.' },
       { slug: 'internacion-domiciliaria', title: 'Internación domiciliaria', icon: 'fa-house-medical', summary: 'Articulación de la atención en domicilio y seguimiento de los equipos intervinientes.' },
-      { slug: 'gestion-farmaceutica', title: 'Gestión farmacéutica nacional', icon: 'fa-pills', summary: 'Acompañamiento en los procesos de cobertura y gestión farmacéutica institucional.' },
-      { slug: 'gerenciamiento-de-afiliados', title: 'Gerenciamiento de afiliados', icon: 'fa-id-card', summary: 'Apoyo a la organización de procesos y servicios destinados a la población afiliada.' },
+      { slug: 'gestion-farmaceutica', title: 'Gestión farmacéutica nacional', icon: 'fa-pills', summary: 'Acompañamiento en los procesos de cobertura y gestión farmacéutica institucional.', legacyEquipoId: 20 },
+      { slug: 'gerenciamiento-de-afiliados', title: 'Gerenciamiento de afiliados', icon: 'fa-id-card', summary: 'Apoyo a la organización de procesos y servicios destinados a la población afiliada.', legacyEquipoId: 21 },
     ],
   },
   {

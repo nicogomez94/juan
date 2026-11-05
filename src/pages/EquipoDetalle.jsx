@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import WhatsAppButton from '../components/WhatsAppButton'
@@ -7,11 +7,13 @@ import { api } from '../lib/api'
 
 export default function EquipoDetalle() {
   const { id } = useParams()
+  const movedService = { 20: 'gestion-farmaceutica', 21: 'gerenciamiento-de-afiliados' }[id]
   const [equipo, setEquipo] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
+    if (movedService) return
     setLoading(true)
     setError(false)
     api.get(`/api/equipos/${id}`)
@@ -23,7 +25,9 @@ export default function EquipoDetalle() {
         setError(true)
         setLoading(false)
       })
-  }, [id])
+  }, [id, movedService])
+
+  if (movedService) return <Navigate to={`/servicios/${movedService}`} replace />
 
   return (
     <div>

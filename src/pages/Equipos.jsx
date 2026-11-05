@@ -33,7 +33,11 @@ export default function Equipos() {
 
   useEffect(() => {
     api.get('/api/equipos')
-      .then(data => { setItems(data); setLoading(false) })
+      .then(data => {
+        const movedServices = /gesti[oó]n farmac[eé]utica|gerenciamiento de afiliados/i
+        setItems(data.filter(item => !movedServices.test(item.nombre)))
+        setLoading(false)
+      })
       .catch(() => setLoading(false))
   }, [])
 
