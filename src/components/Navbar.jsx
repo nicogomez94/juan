@@ -68,7 +68,7 @@ export default function Navbar() {
           </button>
           <ul id="main-navigation" className={`navbar__links${open ? ' open' : ''}`}>
             <li><Link to="/nosotros" className={isActive('/nosotros')}>Nosotros</Link></li>
-            <li ref={servicesRef} className={`navbar__services${servicesOpen ? ' open' : ''}`}>
+            <li ref={servicesRef} className={`navbar__services navbar__services--catalog${servicesOpen ? ' open' : ''}`}>
               <button
                 type="button"
                 className={`navbar__services-toggle${isServiceActive ? ' active' : ''}`}
@@ -84,10 +84,20 @@ export default function Navbar() {
                 <i className="fas fa-chevron-down" aria-hidden="true" />
               </button>
               <div id="services-navigation" className="navbar__dropdown navbar__dropdown--catalog">
-                {serviceGroups.map(group => (
+                {serviceGroups.map((group, index) => (
                   <div className="navbar__dropdown-group" key={group.id}>
                     <strong>{group.title}</strong>
-                    {group.services.map(service => (
+                    {index === 0 ? (
+                      <div className="navbar__dropdown-group-links">
+                        {[group.services.slice(0, 6), group.services.slice(6)].map((column, columnIndex) => (
+                          <div key={columnIndex}>
+                            {column.map(service => (
+                              <Link key={service.slug} to={serviceUrl(service)}>{service.title}</Link>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    ) : group.services.map(service => (
                       <Link key={service.slug} to={serviceUrl(service)}>{service.title}</Link>
                     ))}
                   </div>

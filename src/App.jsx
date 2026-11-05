@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Nosotros from './pages/Nosotros'
 import Capacitaciones from './pages/Capacitaciones'
@@ -29,9 +30,24 @@ import AdminPortales from './admin/AdminPortales'
 import ProtectedRoute from './admin/ProtectedRoute'
 import DebugAutofill from './components/DebugAutofill'
 
+function ScrollOnNavigation() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      requestAnimationFrame(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView())
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash])
+
+  return null
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollOnNavigation />
       {import.meta.env.DEV && <DebugAutofill />}
       <Routes>
         {/* Public */}
