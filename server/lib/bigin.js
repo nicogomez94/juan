@@ -1,6 +1,12 @@
 const accountsUrl = 'https://accounts.zoho.com/oauth/v2/token'
 const apiUrl = 'https://www.zohoapis.com/bigin/v2'
 const requestTimeout = 8_000
+const closingDate = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Argentina/Buenos_Aires',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
 
 let cachedToken
 let tokenRequest
@@ -119,6 +125,7 @@ async function createInquiry(config, submission, contactId) {
     Stage: config.stage,
     Contact_Name: { id: contactId },
     Description: message,
+    Closing_Date: closingDate.format(Date.now() + 7 * 86_400_000),
   })
 
   const nameAlreadyExists = result.code === 'DUPLICATE_DATA' && result.details?.api_name === 'Deal_Name'
