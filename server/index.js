@@ -39,4 +39,5 @@ if (process.env.NODE_ENV === 'production') {
 
 app.listen(PORT, HOST, () => {
   console.log(`✅ API running on http://${HOST}:${PORT}`)
+  require('./lib/biginContactSync').startContactSync()
 })

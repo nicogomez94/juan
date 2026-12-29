@@ -217,3 +217,19 @@ model SiteImage {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
+
+model BiginContactSubmission {
+  id            String   @id @default(uuid())
+  name          String
+  firstName     String
+  lastName      String
+  phone         String
+  email         String
+  message       String
+  source        String
+  contactId     String?
+  attempts      Int      @default(0)
+  nextAttemptAt DateTime @default(now())
+
+  @@index([nextAttemptAt])
+}

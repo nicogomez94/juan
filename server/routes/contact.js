@@ -1,4 +1,5 @@
 const express = require('express')
+const { enqueueContact } = require('../lib/biginContactSync')
 
 const router = express.Router()
 
@@ -69,6 +70,20 @@ router.post('/', async (req, res) => {
 
     if (!data || data.success !== true) {
       return res.status(502).json(clientError(data?.error || 'El servicio de contacto no confirmó el envío.'))
+    }
+
+    try {
+      await enqueueContact({
+        name,
+        email,
+        message,
+        firstName: cleanString(req.body?.firstName),
+        lastName: cleanString(req.body?.lastName),
+        phone: cleanString(req.body?.phone),
+        source: req.body?.source === 'careers' ? 'careers' : 'contact',
+      })
+    } catch (error) {
+      console.error('No se pudo registrar en la cola de Bigin. El aviso por correo fue enviado:', error.code || error.name)
     }
 
     return res.json({ success: true })

@@ -58,7 +58,7 @@ function getSubmitErrorMessage(error) {
   return message
 }
 
-export async function sendContactForm({ name, email, message }) {
+export async function sendContactForm({ name, email, message, firstName = '', lastName = '', phone = '', source = 'contact' }) {
   try {
     const response = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
@@ -67,6 +67,10 @@ export async function sendContactForm({ name, email, message }) {
         name: name.trim(),
         email: email.trim(),
         message: message.trim(),
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        phone: phone.trim(),
+        source,
         company: '',
       }),
     })

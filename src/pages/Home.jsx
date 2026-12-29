@@ -57,6 +57,9 @@ function ContactForm() {
     try {
       await sendContactForm({
         name: normalizeFullName(form.nombre, form.apellido),
+        firstName: form.nombre,
+        lastName: form.apellido,
+        phone: form.celular,
         email: form.email.trim(),
         message: buildContactMessage({ celular: form.celular, consulta: form.consulta }),
       })

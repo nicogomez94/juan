@@ -28,6 +28,8 @@ export default function TrabajaConNosotros() {
     try {
       await sendContactForm({
         name: form.nombre,
+        phone: form.telefono,
+        source: 'careers',
         email: form.email,
         message: `Postulación para trabajar con Kadima\nTeléfono: ${form.telefono}\nÁrea o especialidad: ${form.especialidad}\n\n${form.mensaje}`,
       })
